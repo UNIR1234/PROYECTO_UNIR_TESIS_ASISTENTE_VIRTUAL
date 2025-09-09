@@ -1,0 +1,57 @@
+{% extends "baseHome.html" %}
+{% block content %}
+
+{% load static  %}
+ <link rel="stylesheet" href="{% static "css/styleGeneral.css" %}"> 
+
+
+ <div class="container-fluid full-height d-flex flex-column">
+
+        <!-- Sección superior con 3 columnas -->
+        <div class="row top-section w-100">
+            <!-- Izquierda -->
+            <div class="col-md-4 bg-light section-text lateral-div">
+                <p class="text-left">El origen de la vida es uno de los grandes misterios de la ciencia y ha sido objeto de estudio durante siglos. Aunque aún no hay una respuesta definitiva, existen varias teorías científicas que intentan explicar cómo surgió la vida en la Tierra a partir de materia inorgánica. A continuación, te explico las ideas principales: 1. Contexto: La Tierra primitiva
+                   Hace unos 4.5 mil millones de años, la Tierra se formó. Al principio era un planeta inhóspito, con una atmósfera compuesta por gases como metano (CH₄), amoníaco (NH₃), vapor de agua (H₂O) e hidrógeno (H₂). No había oxígeno libre. Con el tiempo, la Tierra se fue enfriando y se formaron los océanos primitivos.</p>
+            </div>
+
+            <!-- Centro: video -->
+            <div class="col-md-4 bg-dark center-video ">
+                <div class="ratio ratio-16x9 video-wrapper">
+                    <iframe width="560" height="315" src="https://www.youtube.com/embed/sfmpBoZsDic?si=F3sThneQzq22pFKR" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+            </div>
+
+            <!-- Derecha -->
+            <div class="col-md-4 bg-light section-text lateral-div">
+                <p class="text-left"> Teoría de la abiogénesis (origen a partir de lo no vivo) Esta es la principal teoría científica sobre el origen de la vida. Postula que la vida surgió a partir de compuestos químicos simples que, bajo ciertas condiciones, 
+                    se organizaron en estructuras cada vez más complejas hasta dar lugar a los primeros organismos vivos. Experimento de Miller-Urey (1953)
+                    Científicos: Stanley Miller y Harold Urey. Simularon condiciones de la Tierra primitiva. Lograron sintetizar aminoácidos (bloques básicos de proteínas) a partir de gases simples y descargas eléctricas (rayos).
+                    Demostraron que moléculas orgánicas pueden surgir espontáneamente en condiciones prebióticas.</p>
+            </div>
+      </div>
+
+        
+   <div class="">
+    .
+   </div>
+
+        <!-- Sección inferior -->
+        <div class="row bottom-section w-100 ">
+            <div class="col-12 bg-dark d-flex align-items-center justify-content-center ">
+                    <p class="text-white text-left fs-4">3. Etapas del origen de la vida (hipotéticas) Síntesis de moléculas orgánicas simples
+                    → Aminoácidos, nucleótidos, lípidos.
+                    Formación de macromoléculas
+                    → Proteínas y ácidos nucleicos como el ARN.
+                    Autoensamblaje en protocélulas
+                    → Estructuras tipo vesículas con membranas de lípidos que encerraban compuestos químicos.
+                    Aparición de sistemas autorreplicantes
+                    → Aquí entra la hipótesis del mundo de ARN.
+                    </p>
+            </div>
+        </div>
+
+    </div>
+
+
+{% endblock content %}

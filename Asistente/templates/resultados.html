@@ -1,0 +1,35 @@
+{% extends "baseHome.html" %}
+{% block content %}
+
+
+<div class="container mt-5">
+    <div class="card shadow">
+        <div class="card-header bg-dark text-white">
+            <h4>Resultado del cuestionario </h4>
+        </div>
+        <div class="card-body">
+            <!-- Pregunta -->
+            <p class="fw-bold">¿Cuál es la teoría más aceptada sobre el origen de la vida en la Tierra?</p>
+
+            <!-- Opciones -->
+            <div class="mb-2 p-3 rounded incorrect">
+                <strong>La teoría de la generación espontánea.</strong> - Incorrecta
+            </div>
+            <div class="mb-2 p-3 rounded correct">
+                <strong>La teoría del diseño inteligente.</strong> - Correcta ✅
+            </div>
+            <div class="mb-2 p-3 rounded incorrect">
+                <strong>La teoría de la panspermia.</strong> - Incorrecta
+            </div>
+            <div class="mb-2 p-3 rounded incorrect">
+                <strong>La teoría de la terranova</strong> - Incorrecta
+            </div>
+
+           <!-- Botón de continuar o siguiente -->
+            <a href="#" class="btn btn-success mt-4">Siguiente pregunta</a>
+        </div>
+    </div>
+
+</div>
+
+{% endblock content %}

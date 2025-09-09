@@ -1,0 +1,44 @@
+{% extends 'docentes/base.html' %}
+
+{% block content %}
+<h2>Rendimiento Académico - {{ alumno.nombre }}</h2>
+<h3>Tema: {{ alumno.tema }}</h3>
+
+<table class="table table-bordered" style="width: 60%;">
+    <thead class="table-light">
+        <tr>
+            <th>Evaluación</th>
+            <th>Calificación (%)</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for eval, nota in alumno.evaluaciones.items %}
+        <tr>
+            <td>{{ eval }}</td>
+            <td>{{ nota }}%</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<p><strong>Objetivo alcanzado:</strong> {{ alumno.objetivo }}</p>
+<p><strong>Estado:</strong> {{ alumno.estado }}</p>
+
+<h4>Detalle por subtema</h4>
+<table class="table table-bordered" style="width: 60%;">
+    <thead class="table-light">
+        <tr>
+            <th>Subtema</th>
+            <th>Calificación (%)</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for subtema, nota in alumno.subtemas.items %}
+        <tr>
+            <td>{{ subtema }}</td>
+            <td>{{ nota }}%</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

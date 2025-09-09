@@ -1,0 +1,18 @@
+{% extends 'docentes/base.html' %}
+
+{% block content %}
+<h2>Seguimiento del Curso - {{ curso.nombre }}</h2>
+
+<p><strong>Promedio general en el tema:</strong> {{ curso.promedio_general }}%</p>
+<p><strong>Estudiantes con rendimiento bajo (&lt;60%):</strong> {{ curso.estudiantes_bajo_rendimiento }}</p>
+<p><strong>Estudiantes con progreso completo en el tema:</strong> {{ curso.estudiantes_progreso_completo }}</p>
+
+<h4>Alertas activas</h4>
+<ul>
+    {% for alerta in curso.alertas %}
+    <li><strong>{{ alerta.nombre }}:</strong> {{ alerta.alerta }}</li>
+    {% endfor %}
+</ul>
+
+<!-- Aquí puedes agregar gráficos o tablas adicionales para análisis -->
+{% endblock %}

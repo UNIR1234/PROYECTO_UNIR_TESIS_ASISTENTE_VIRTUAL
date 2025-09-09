@@ -1,0 +1,27 @@
+{% extends 'docentes/base.html' %}
+
+{% block content %}
+<h2>Progreso del Alumno - {{ alumno.nombre }}</h2>
+<h3>Tema: {{ alumno.tema }}</h3>
+
+<p><strong>Avance total:</strong> {{ alumno.avance_porcentaje }}%</p>
+
+<h4>Subtemas completados</h4>
+<ul>
+    {% for subtema, completado in alumno.subtemas_completados.items %}
+        <li>
+            {{ subtema }} 
+            {% if completado %}
+                ✅
+            {% else %}
+                ❌
+            {% endif %}
+        </li>
+    {% endfor %}
+</ul>
+
+<p><strong>Tiempo total de estudio:</strong> {{ alumno.tiempo_estudio }}</p>
+<p><strong>Última interacción:</strong> {{ alumno.ultima_interaccion }}</p>
+
+<!-- Aquí podrías agregar gráficos o barras de progreso con JS si quieres -->
+{% endblock %}

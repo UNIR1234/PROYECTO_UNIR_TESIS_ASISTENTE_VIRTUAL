@@ -1,0 +1,47 @@
+{% extends "baseHome.html" %}
+{% block content %}
+
+{% load static  %}
+ <link rel="stylesheet" href="{% static "css/styleGeneral.css" %}"> 
+
+<div class="container mt-5">
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+            <h4>Responde a las siguientes preguntas</h4>
+        </div>
+        <div class="card-body">
+            <form method="post">
+                <!-- CSRF token para Django -->
+                {% csrf_token %}
+
+                <!-- Pregunta -->
+                <p class="fw-bold">¿Cuál es la teoría más aceptada sobre el origen de la vida en la Tierra?</p>
+
+                <!-- Opciones como radio buttons -->
+                <div class="form-check mb-2">
+      
+                    <input class="form-check-input" type="radio" name="choice" id="choice1" value="1">
+                    <label class="form-check-label" for="choice1">La teoría de la generación espontánea.</label>
+                </div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="choice" id="choice2" value="2">
+                    <label class="form-check-label" for="choice2">La teoría del diseño inteligente.</label>
+                </div>
+                <div class="form-check mb-2">
+                    <input class="form-check-input" type="radio" name="choice" id="choice3" value="3">
+                    <label class="form-check-label" for="choice3">La teoría de la panspermia.</label>
+                </div>
+                <div class="form-check mb-4">
+                    <input class="form-check-input" type="radio" name="choice" id="choice4" value="4">
+                    <label class="form-check-label" for="choice4">La teoría de la terranova</label>
+                </div>
+
+                <!-- Botón de guardar -->
+                <button type="submit" class="btn btn-success">Guardar</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+{% endblock content %}

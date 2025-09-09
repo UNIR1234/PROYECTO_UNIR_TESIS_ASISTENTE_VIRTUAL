@@ -1,0 +1,82 @@
+{% extends 'docentes/base.html' %}
+
+{% block content %}
+<h2>Recomendaciones Personalizadas para {{ recomendaciones.nombre }}</h2>
+<p><em>Enfoque en {{ recomendaciones.enfoque }}</em></p>
+
+<hr>
+<h3>1. Diagnóstico Clave</h3>
+<p><strong>Promedio en Biología:</strong> {{ recomendaciones.diagnostico.promedio }}</p>
+<p><strong>Tendencia:</strong> {{ recomendaciones.diagnostico.tendencia }}</p>
+<p><strong>Temas críticos:</strong></p>
+<ul>
+    {% for tema, nota in recomendaciones.diagnostico.temas_criticos.items %}
+    <li>{{ tema }} (Nota: {{ nota }})</li>
+    {% endfor %}
+</ul>
+<p><strong>Posibles causas:</strong></p>
+<ul>
+    {% for causa in recomendaciones.diagnostico.causas %}
+    <li>{{ causa }}</li>
+    {% endfor %}
+</ul>
+
+<hr>
+<h3>2. Plan de Acción por Área</h3>
+
+<h4>A. Temas Críticos a Reforzar</h4>
+{% for tema, info in recomendaciones.plan_accion.temas_criticos.items %}
+    <h5>{{ tema }} (Nota: {{ info.nota }})</h5>
+    <p><strong>Acciones concretas:</strong></p>
+    <ul>
+        {% for accion in info.acciones %}
+        <li>{{ accion }}</li>
+        {% endfor %}
+    </ul>
+    <p><strong>Recursos recomendados:</strong></p>
+    <ul>
+        {% for recurso in info.recursos %}
+        <li>{{ recurso }}</li>
+        {% endfor %}
+    </ul>
+{% endfor %}
+
+<h4>B. Estrategias Generales para Biología</h4>
+<ol>
+    {% for estrategia in recomendaciones.plan_accion.estrategias_generales %}
+    <li>{{ estrategia }}</li>
+    {% endfor %}
+</ol>
+
+<h4>C. Alertas y Seguimiento</h4>
+<ul>
+    {% for alerta in recomendaciones.plan_accion.alertas_seguimiento %}
+    <li>{{ alerta }}</li>
+    {% endfor %}
+</ul>
+
+<hr>
+<h3>3. Recursos Adicionales</h3>
+<ul>
+    {% for recurso in recomendaciones.plan_accion.recursos_adicionales %}
+    <li>{{ recurso }}</li>
+    {% endfor %}
+</ul>
+
+<hr>
+<h3>4. Mensaje Final</h3>
+<p>{{ recomendaciones.plan_accion.mensaje_final }}</p>
+
+<hr>
+<h3>¿Qué paso seguirás primero?</h3>
+<form>
+    {% for accion in recomendaciones.acciones_iniciales %}
+    <div class="form-check">
+        <input class="form-check-input" type="checkbox" id="accion{{ forloop.counter }}">
+        <label class="form-check-label" for="accion{{ forloop.counter }}">
+            {{ accion }}
+        </label>
+    </div>
+    {% endfor %}
+</form>
+{% endblock %}

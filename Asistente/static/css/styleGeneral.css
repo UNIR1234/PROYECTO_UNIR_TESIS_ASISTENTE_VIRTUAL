@@ -1,0 +1,42 @@
+
+
+        .full-height {
+            height: 80vh;
+        }
+
+        .top-section {
+            height: 70%; /* Parte superior: 75% de la pantalla */
+        }
+
+        .bottom-section {
+            height: 80%; /* Parte inferior: 25% de la pantalla */
+        }
+
+        .center-video {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .section-text {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .video-wrapper {
+            width: 100%;
+        }
+
+        iframe {
+            border: none;
+        }
+
+.bg-azul-oscuro {
+    background-color: #001f3f;
+    color: #001f3f;
+  }
+
+  .lateral-div {
+    border: 2px solid #151313; /* azul celeste */
+}
